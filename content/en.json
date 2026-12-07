@@ -24,8 +24,8 @@
     "prices_title": "Prices",
     "prices_text": "The price depends on the length of the tour, the transport chosen (chauffeured car…) and the size of your group. Tell me what you have in mind and I’ll send you a precise quote.\n\nThe longer the tour, the lower the hourly rate.",
     "prices": [
-      "From €280 per hour for 3 people by chauffeured car",
-      "From €165 per hour for 4 people on foot, starting from your hotel (within central Paris)"
+      "From €280 per hour by chauffeured car",
+      "From €165 per hour on foot, starting from your hotel (within central Paris)"
     ],
     "items": [
       {
