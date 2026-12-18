@@ -179,3 +179,36 @@ p { margin: 0 0 1.25em; }
 .footer-links { align-items: center; }
 .icon-link { display: inline-flex; }
 .icon-link svg { width: 1.5rem; height: 1.5rem; }
+
+/* Illustrations (all optional, set in the CMS). Change a height here to resize that slot. */
+.illus { display: block; width: auto; max-width: 100%; object-fit: contain; }
+.intro-illus { max-width: 80rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 52rem) minmax(0, 1fr); align-items: center; column-gap: 2rem; }
+.intro-illus .intro-body { grid-column: 2; }
+.intro-illus .intro-body p { max-width: 46rem; margin-inline: auto; }
+.il-side { display: flex; }
+.il-left { justify-content: flex-start; }
+.il-left .illus { height: 11rem; }
+.il-right { justify-content: flex-end; align-self: end; }
+.il-right .illus { height: 5rem; }
+.reviews-title { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2.5rem); }
+.il-reviews { height: 9rem; }
+.il-footer { height: 5rem; margin: 0 auto 1.25rem; }
+.quote { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.quote h2 { margin: 0; }
+.il-quote { height: 13rem; flex-shrink: 0; }
+.il-exp-intro { height: 3.5rem; margin: 0.5rem 0 0 auto; }
+.il-exp { height: 8.5rem; margin-bottom: 1.25rem; }
+.il-end { display: flex; justify-content: center; padding: 0 var(--gutter) var(--space); }
+.il-end .illus { height: 5.5rem; }
+@media (max-width: 52rem) {
+  .intro-illus { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .intro-illus .intro-body { grid-column: 1; }
+  .il-left { justify-content: center; }
+  .il-left .illus { height: 8rem; }
+  .il-right { display: none; }
+  .quote { flex-wrap: wrap; }
+  .quote h2 { order: -1; flex-basis: 100%; }
+  .il-quote { height: 8rem; }
+  .il-reviews { height: 6rem; }
+  .il-exp { height: 7rem; }
+}

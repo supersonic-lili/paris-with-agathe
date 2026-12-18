@@ -7,7 +7,10 @@ const OUT = path.join(ROOT, "dist");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "content", f), "utf8"));
 const shared = read("shared.json");
 const reviews = fs.existsSync(path.join(ROOT, "content", "reviews.json")) ? read("reviews.json") : {};
+// Languages published on the site. Add "fr" back to switch the French version on again.
+const PUBLISHED = ["en"];
 const langs = { en: read("en.json"), fr: read("fr.json") };
+const multi = PUBLISHED.length > 1;
 
 const ROUTES = {
   en: { home: "", about: "about/", experiences: "experiences/" },
@@ -18,10 +21,13 @@ const esc = (s = "") =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const paras = (s = "") =>
   String(s).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("\n");
+// Optional illustration (CMS: Photos & coordonnées → Illustrations). Renders nothing when empty.
+const illus = (src, cls, up) => src ? `<img class="illus ${cls}" src="${up + String(src).replace(/^\//, "")}" alt="" aria-hidden="true">` : "";
+const IL = () => shared.illustrations || {};
 const logo = (src) => `<span class="logo"><img src="${esc(src)}" alt="Paris with Agathe"></span>`;
 
 // Reviews — shown above the contact block on every page
-function reviewsBlock(lang) {
+function reviewsBlock(lang, up) {
   const r = reviews[lang] || {};
   const items = (r.items || []).filter((it) => it && it.text);
   if (!items.length) return "";
@@ -29,7 +35,7 @@ function reviewsBlock(lang) {
   const next = lang === "fr" ? "Avis suivant" : "Next review";
   return `<section class="reviews" aria-label="${esc(r.title || "Reviews")}">
   <div class="reviews-head">
-    ${r.title ? `<h2>${esc(r.title)}</h2>` : ""}
+    <div class="reviews-title">${r.title ? `<h2>${esc(r.title)}</h2>` : ""}${illus(IL().reviews, "il-reviews", up)}</div>
     <div class="reviews-nav">
       <button type="button" class="reviews-btn" data-dir="-1" aria-label="${prev}">←</button>
       <button type="button" class="reviews-btn" data-dir="1" aria-label="${next}">→</button>
@@ -81,9 +87,9 @@ function page({ lang, key, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(t.meta.description)}">
-<link rel="alternate" hreflang="en" href="${href("en", key)}">
+${multi ? `<link rel="alternate" hreflang="en" href="${href("en", key)}">
 <link rel="alternate" hreflang="fr" href="${href("fr", key)}">
-<link rel="alternate" hreflang="x-default" href="${href("en", key)}">
+<link rel="alternate" hreflang="x-default" href="${href("en", key)}">` : ""}
 <link rel="preload" href="${up}assets/fonts/whimsicalromancescript-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/quicksand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/style.css">
@@ -92,13 +98,14 @@ function page({ lang, key, body }) {
 <header class="site-header">
   <a class="brand" href="${href(lang, "home")}" aria-label="Paris with Agathe">${logo(img(shared.wordmark || "/images/wordmark-placeholder.svg"))}</a>
   <nav class="nav">${nav}<a href="#contact">${esc(t.nav.contact)}</a></nav>
-  <a class="lang" href="${href(other, key)}" hreflang="${other}" lang="${other}">${other.toUpperCase()}</a>
+  ${multi ? `<a class="lang" href="${href(other, key)}" hreflang="${other}" lang="${other}">${other.toUpperCase()}</a>` : ""}
 </header>
 <main>
-${body({ t, href, img })}
+${body({ t, href, img, up })}
 </main>
-${reviewsBlock(lang)}
+${reviewsBlock(lang, up)}
 <footer class="site-footer" id="contact">
+  ${illus(IL().footer, "il-footer", up)}
   <p class="eyebrow">${esc(t.nav.contact)}</p>
   <h2 class="footer-title">${esc(t.contact.title)}</h2>
   <a class="button" href="mailto:${esc(shared.email)}">${esc(t.contact.cta)}</a>
@@ -117,7 +124,7 @@ ${reviewsBlock(lang)}
   fs.writeFileSync(file, html);
 }
 
-const home = ({ t, href, img }) => {
+const home = ({ t, href, img, up }) => {
   const h = t.home, i = shared.images;
   return `
 <section class="hero">
@@ -127,9 +134,13 @@ const home = ({ t, href, img }) => {
   </div>
   <a class="hero-scroll" href="#intro" aria-label="Scroll">↓</a>
 </section>
-<section class="intro" id="intro">
+<section class="intro intro-illus" id="intro">
+  <div class="il-side il-left">${illus(IL().home_intro_left, "", up)}</div>
+  <div class="intro-body">
   <h2>${esc(String(h.title || "").replace(/[.。]\s*$/, ""))}</h2>
   <p>${esc(h.lead)}</p>
+  </div>
+  <div class="il-side il-right">${illus(IL().home_intro_right, "", up)}</div>
 </section>
 <section class="triptych">
   <figure><img src="${img(i.home_1)}" alt="" loading="lazy"></figure>
@@ -146,7 +157,7 @@ const home = ({ t, href, img }) => {
 </section>`;
 };
 
-const about = ({ t, img }) => {
+const about = ({ t, img, up }) => {
   const a = t.about;
   const block = (title, text) => (title || text) ? `
     <div class="info-block">
@@ -161,10 +172,10 @@ const about = ({ t, img }) => {
     <div class="prose">${paras(a.body)}</div>${block(a.pronounce_title, a.pronounce_text)}${block(a.languages_title, a.languages_text)}
   </div>
 </section>
-<section class="quote"><h2>${esc(a.quote)}</h2></section>`;
+<section class="quote">${illus(IL().about_quote_left, "il-quote", up)}<h2>${esc(a.quote)}</h2>${illus(IL().about_quote_right, "il-quote", up)}</section>`;
 };
 
-const experiences = ({ t, img }) => {
+const experiences = ({ t, img, up }) => {
   const e = t.experiences, pics = shared.images.experiences || [], galleries = shared.images.experience_galleries || [];
   const photosFor = (n) => {
     const g = galleries[n];
@@ -175,6 +186,7 @@ const experiences = ({ t, img }) => {
   <article class="exp">
     <div class="exp-gallery">${photosFor(n).map((src) => `<figure><img src="${img(src)}" alt="" loading="lazy"></figure>`).join("")}</div>
     <div class="exp-text">
+      ${illus((galleries[n] || {}).illustration, "il-exp", up)}
       <h2>${esc(it.title)}</h2>
       ${paras(it.text)}
     </div>
@@ -187,10 +199,12 @@ const experiences = ({ t, img }) => {
     <h1>${esc(e.title)}</h1>
     ${e.subtitle ? `<p class="subtitle">${esc(e.subtitle)}</p>` : ""}
     <div class="prose">${paras(e.intro)}</div>
+    ${illus(IL().experiences_intro, "il-exp-intro", up)}
   </div>
 </section>
 <section class="exp-list">${items}
 </section>
+${IL().experiences_end ? `<div class="il-end">${illus(IL().experiences_end, "", up)}</div>` : ""}
 ${(e.prices_title || e.prices_text || prices.length) ? `<section class="prices">
   ${e.prices_title ? `<h2>${esc(e.prices_title)}</h2>` : ""}
   <div class="prices-text">${paras(e.prices_text)}</div>
@@ -199,7 +213,7 @@ ${(e.prices_title || e.prices_text || prices.length) ? `<section class="prices">
 };
 
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const lang of Object.keys(langs)) {
+for (const lang of PUBLISHED) {
   page({ lang, key: "home", body: home });
   page({ lang, key: "about", body: about });
   page({ lang, key: "experiences", body: experiences });
