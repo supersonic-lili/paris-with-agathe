@@ -103,7 +103,7 @@ ${multi ? `<link rel="alternate" hreflang="en" href="${href("en", key)}">
 <main>
 ${body({ t, href, img, up })}
 </main>
-${reviewsBlock(lang, up)}
+${key === "home" ? reviewsBlock(lang, up) : ""}
 <footer class="site-footer" id="contact">
   ${illus(IL().footer, "il-footer", up)}
   <p class="eyebrow">${esc(t.nav.contact)}</p>
