@@ -8,7 +8,9 @@
     "home_intro_left": "/images/fille@2x.png",
     "home_intro_right": "/images/Asset 37@2x.png",
     "about_quote_left": "/images/chien@2x.png",
-    "about_quote_right": "/images/fille à moitié@2x.png"
+    "about_quote_right": "/images/fille à moitié@2x.png",
+    "reviews": "/images/fille marche baguette@2x.png",
+    "footer": "/images/tete@2x.png"
   },
   "images": {
     "home_hero": "/images/IMG_2583-2.jpeg",
