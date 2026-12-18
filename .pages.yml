@@ -138,6 +138,38 @@ content:
         fields:
           - { name: title, label: "Titre de l'onglet", type: string }
           - { name: description, label: "Description Google", type: text }
+  - name: reviews
+    label: "⭐ Avis clients"
+    type: file
+    path: content/reviews.json
+    format: json
+    fields:
+      - name: en
+        label: "Avis en anglais"
+        type: object
+        fields:
+          - { name: title, label: "Titre de la section", type: string }
+          - name: items
+            label: "Avis"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Nom", type: string }
+              - { name: origin, label: "Pays", type: string }
+              - { name: text, label: "Texte — ligne vide = nouveau paragraphe", type: text }
+      - name: fr
+        label: "Avis en français"
+        type: object
+        fields:
+          - { name: title, label: "Titre de la section", type: string }
+          - name: items
+            label: "Avis"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Nom", type: string }
+              - { name: origin, label: "Pays", type: string }
+              - { name: text, label: "Texte — ligne vide = nouveau paragraphe", type: text }
   - name: shared
     label: "📷 Photos & coordonnées"
     type: file
@@ -149,6 +181,18 @@ content:
       - { name: email, label: "E-mail", type: string }
       - { name: phone, label: "Téléphone (vide = masqué)", type: string }
       - { name: instagram, label: "Lien Instagram (vide = masqué)", type: string }
+      - name: illustrations
+        label: "Illustrations (laisser vide = rien ne s'affiche)"
+        type: object
+        fields:
+          - { name: home_intro_left, label: "Accueil — à gauche du titre", type: image }
+          - { name: home_intro_right, label: "Accueil — à droite du texte", type: image }
+          - { name: about_quote_left, label: "Qui suis-je — bandeau citation, gauche", type: image }
+          - { name: about_quote_right, label: "Qui suis-je — bandeau citation, droite", type: image }
+          - { name: experiences_intro, label: "Expériences — fin de l'introduction", type: image }
+          - { name: experiences_end, label: "Expériences — après la liste", type: image }
+          - { name: reviews, label: "Avis — à côté du titre (toutes les pages)", type: image }
+          - { name: footer, label: "Contact — au-dessus du titre (toutes les pages)", type: image }
       - name: images
         label: "Photos"
         type: object
@@ -169,3 +213,4 @@ content:
               - { name: photo_2, label: "Photo 2", type: image }
               - { name: photo_3, label: "Photo 3", type: image }
               - { name: photo_4, label: "Photo 4", type: image }
+              - { name: illustration, label: "Illustration (au-dessus du titre)", type: image }
