@@ -215,4 +215,4 @@ p { margin: 0 0 1.25em; }
 
 /* Experience illustrations: bigger */
 .il-exp { height: 15rem; }
-@media (max-width: 52rem) { .il-exp { height: 10rem; } }
+@media (max-width: 52rem) { .il-exp { height: 15rem; } }
