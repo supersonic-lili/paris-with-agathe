@@ -170,6 +170,60 @@ content:
               - { name: name, label: "Nom", type: string }
               - { name: origin, label: "Pays", type: string }
               - { name: text, label: "Texte — ligne vide = nouveau paragraphe", type: text }
+  - name: tours
+    label: "🗺️ Tours (anglais)"
+    type: file
+    path: content/tours.json
+    format: json
+    fields:
+      - name: en
+        label: "Page Tours"
+        type: object
+        fields:
+          - { name: nav, label: "Nom dans le menu (vide = page masquée)", type: string }
+          - { name: title, label: "Titre", type: string }
+          - { name: subtitle, label: "Sous-titre", type: string }
+          - name: ways
+            label: "En voiture / à pied"
+            type: object
+            list: true
+            fields:
+              - { name: title, label: "Titre", type: string }
+              - { name: text, label: "Texte — ligne vide = nouveau paragraphe", type: text }
+          - { name: itineraries_illustration, label: "Itinéraires — illustration (au-dessus du titre)", type: image }
+          - { name: itineraries_title, label: "Itinéraires — titre", type: string }
+          - { name: itineraries_intro, label: "Itinéraires — introduction", type: text }
+          - name: itineraries
+            label: "Itinéraires"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Nom", type: string }
+              - { name: duration, label: "Durée", type: string }
+              - { name: stops, label: "Étapes", type: text }
+          - { name: map_title, label: "Carte — titre", type: string }
+          - { name: map, label: "Carte illustrée", type: image }
+          - { name: policy_title, label: "Annulation — titre", type: string }
+          - { name: policy_text, label: "Annulation — texte", type: text }
+  - name: faq
+    label: "❓ FAQ (anglais)"
+    type: file
+    path: content/faq.json
+    format: json
+    fields:
+      - name: en
+        label: "Page FAQ"
+        type: object
+        fields:
+          - { name: nav, label: "Nom dans le menu (vide = page masquée)", type: string }
+          - { name: title, label: "Titre", type: string }
+          - name: items
+            label: "Questions"
+            type: object
+            list: true
+            fields:
+              - { name: q, label: "Question", type: string }
+              - { name: a, label: "Réponse — retour à la ligne conservé", type: text }
   - name: shared
     label: "📷 Photos & coordonnées"
     type: file
