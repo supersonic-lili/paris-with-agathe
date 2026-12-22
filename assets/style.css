@@ -215,4 +215,51 @@ p { margin: 0 0 1.25em; }
 
 /* Experience illustrations: bigger */
 .il-exp { height: 15rem; }
-@media (max-width: 52rem) { .il-exp { height: 15rem; } }
+@media (max-width: 52rem) { .il-exp { height: 10rem; } }
+
+/* Tours + FAQ pages */
+.page-intro { padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(2rem, 4vw, 3rem); text-align: center; }
+.page-intro .subtitle { margin: 1rem 0 0; }
+.ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); padding: 0 var(--gutter) var(--space); max-width: 80rem; margin: 0 auto; }
+.way { background: var(--pistachio); border-radius: 1rem; padding: clamp(1.75rem, 3vw, 2.5rem); }
+.way h2 { margin-bottom: 1rem; }
+.way p:last-child { margin-bottom: 0; }
+.itins { padding: 0 var(--gutter) var(--space); max-width: 62rem; margin: 0 auto; }
+.itins-head { text-align: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.itins-head p { max-width: 40rem; margin: 1rem auto 0; }
+.itin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.itin { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.itin-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.itin h3 { margin: 0; font-family: var(--title); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.2; }
+.itin-time { font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--prussian); opacity: .75; white-space: nowrap; }
+.itin p { margin: 0; }
+.map { padding: 0 var(--gutter) var(--space); max-width: 80rem; margin: 0 auto; text-align: center; }
+.map h2 { margin-bottom: 1.5rem; }
+.map figure { background: none; border-radius: 1rem; }
+.map img { height: auto; object-fit: contain; }
+.policy { background: var(--blue-dust); padding: clamp(3rem, 7vw, 5rem) var(--gutter); text-align: center; }
+.policy h2 { margin-bottom: 1rem; }
+.policy p { max-width: 40rem; margin: 0 auto; }
+.faq { max-width: 52rem; margin: 0 auto; padding: 0 var(--gutter) var(--space); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:first-child { border-top: 1px solid var(--line); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem 0; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-icon { position: relative; width: 1rem; height: 1rem; flex-shrink: 0; }
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .3s; }
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+.faq-a { padding: 0 0 1.5rem; max-width: 44rem; }
+.faq-a p:last-child { margin-bottom: 0; }
+@media (max-width: 52rem) {
+  .ways-grid { grid-template-columns: 1fr; }
+  .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem 1.1rem; }
+}
+@media (max-width: 52rem) {
+  .nav { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
+  .nav a:first-child { display: none; } /* the logo already links home */
+}
+
+/* Tours: illustration above "Itineraries by car" */
+.il-itins { height: 12rem; margin: 0 auto 1.5rem; }
+@media (max-width: 52rem) { .il-itins { height: 8rem; } }

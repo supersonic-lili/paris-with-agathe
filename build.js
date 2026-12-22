@@ -7,18 +7,23 @@ const OUT = path.join(ROOT, "dist");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "content", f), "utf8"));
 const shared = read("shared.json");
 const reviews = fs.existsSync(path.join(ROOT, "content", "reviews.json")) ? read("reviews.json") : {};
+const optional = (f) => (fs.existsSync(path.join(ROOT, "content", f)) ? read(f) : {});
+const tours = optional("tours.json");
+const faq = optional("faq.json");
 // Languages published on the site. Add "fr" back to switch the French version on again.
 const PUBLISHED = ["en"];
 const langs = { en: read("en.json"), fr: read("fr.json") };
 const multi = PUBLISHED.length > 1;
 
 const ROUTES = {
-  en: { home: "", about: "about/", experiences: "experiences/" },
-  fr: { home: "fr/", about: "fr/qui-suis-je/", experiences: "fr/experiences/" },
+  en: { home: "", about: "about/", experiences: "experiences/", tours: "tours/", faq: "faq/" },
+  fr: { home: "fr/", about: "fr/qui-suis-je/", experiences: "fr/experiences/", tours: "fr/visites/", faq: "fr/faq/" },
 };
 
 const esc = (s = "") =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lines = (s = "") =>
+  String(s).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("\n");
 const paras = (s = "") =>
   String(s).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("\n");
 // Optional illustration (CMS: Photos & coordonnées → Illustrations). Renders nothing when empty.
@@ -75,9 +80,11 @@ function page({ lang, key, body }) {
   const href = (l, k) => up + ROUTES[l][k];
   const img = (src) => up + String(src || "").replace(/^\//, "");
   const other = lang === "fr" ? "en" : "fr";
-  const title = key === "home" ? t.meta.title : `${t.nav[key]} — Paris with Agathe`;
-  const nav = ["home", "about", "experiences"]
-    .map((k) => `<a href="${href(lang, k)}"${k === key ? ' aria-current="page"' : ""}>${esc(t.nav[k])}</a>`)
+  const label = (k) => (k === "tours" ? (tours[lang] || {}).nav : k === "faq" ? (faq[lang] || {}).nav : t.nav[k]);
+  const title = key === "home" ? t.meta.title : `${label(key)} — Paris with Agathe`;
+  const nav = ["home", "about", "experiences", "tours", "faq"]
+    .filter((k) => label(k))
+    .map((k) => `<a href="${href(lang, k)}"${k === key ? ' aria-current="page"' : ""}>${esc(label(k))}</a>`)
     .join("");
 
   const html = `<!doctype html>
@@ -212,11 +219,66 @@ ${(e.prices_title || e.prices_text || prices.length) ? `<section class="prices">
 </section>` : ""}`;
 };
 
+const toursPage = (lang) => ({ img }) => {
+  const c = tours[lang] || {};
+  const ways = (c.ways || []).map((w) => `
+    <div class="way">
+      <h2>${esc(w.title)}</h2>
+      ${lines(w.text)}
+    </div>`).join("");
+  const its = (c.itineraries || []).map((it) => `
+    <li class="itin">
+      <div class="itin-head"><h3>${esc(it.name)}</h3><span class="itin-time">${esc(it.duration || "")}</span></div>
+      <p>${esc(it.stops || "")}</p>
+    </li>`).join("");
+  return `
+<section class="page-intro">
+  <h1>${esc(c.title || "")}</h1>
+  ${c.subtitle ? `<p class="subtitle">${esc(c.subtitle)}</p>` : ""}
+</section>
+<section class="ways-grid">${ways}
+</section>
+<section class="itins">
+  <div class="itins-head">
+    ${c.itineraries_illustration ? `<img class="illus il-itins" src="${img(c.itineraries_illustration)}" alt="" aria-hidden="true">` : ""}
+    ${c.itineraries_title ? `<h2>${esc(c.itineraries_title)}</h2>` : ""}
+    ${c.itineraries_intro ? `<p>${esc(c.itineraries_intro)}</p>` : ""}
+  </div>
+  <ol class="itin-list">${its}
+  </ol>
+</section>
+${c.map ? `<section class="map">
+  ${c.map_title ? `<h2>${esc(c.map_title)}</h2>` : ""}
+  <figure><img src="${img(c.map)}" alt="${esc(c.map_title || "Map")}" loading="lazy"></figure>
+</section>` : ""}
+${(c.policy_title || c.policy_text) ? `<section class="policy">
+  ${c.policy_title ? `<h2>${esc(c.policy_title)}</h2>` : ""}
+  ${lines(c.policy_text)}
+</section>` : ""}`;
+};
+
+const faqPage = (lang) => () => {
+  const c = faq[lang] || {};
+  const items = (c.items || []).filter((it) => it && it.q).map((it) => `
+    <details class="faq-item">
+      <summary><span>${esc(it.q)}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+      <div class="faq-a">${lines(it.a)}</div>
+    </details>`).join("");
+  return `
+<section class="page-intro">
+  <h1>${esc(c.title || "")}</h1>
+</section>
+<section class="faq">${items}
+</section>`;
+};
+
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const lang of PUBLISHED) {
   page({ lang, key: "home", body: home });
   page({ lang, key: "about", body: about });
   page({ lang, key: "experiences", body: experiences });
+  if ((tours[lang] || {}).nav) page({ lang, key: "tours", body: toursPage(lang) });
+  if ((faq[lang] || {}).nav) page({ lang, key: "faq", body: faqPage(lang) });
 }
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
 fs.cpSync(path.join(ROOT, "images"), path.join(OUT, "images"), { recursive: true });

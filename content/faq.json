@@ -1,0 +1,40 @@
+{
+  "en": {
+    "nav": "FAQ",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Where will you pick me up?",
+        "a": "Wherever you like within Paris city limits."
+      },
+      {
+        "q": "How many passengers can we have per car?",
+        "a": "Up to 6 people, plus the driver and your guide."
+      },
+      {
+        "q": "How many people can join a walking tour?",
+        "a": "To keep the tour smooth and enjoyable, groups are limited to 6 people, plus your guide."
+      },
+      {
+        "q": "What type of cars do you offer?",
+        "a": "Whenever possible, we use electric or hybrid cars, in five categories:\n\nCat. 1 — Mercedes E-Class, BMW 5 Series or similar, with panoramic sunroof (2 adults max)\nCat. 2 — BMW 7 Series, Mercedes S-Class or similar, with panoramic sunroof (2 adults max)\nCat. 3 — Range Rover (2 adults max)\nCat. 4 — Mercedes V-Class van or similar (6 adults max)\nCat. 5 — Open-top electric mini Jeep"
+      },
+      {
+        "q": "Can I get a detailed quote?",
+        "a": "Our rates depend on the size of your group (extra charge above 4 people), the vehicle category, the length of the tour (lower hourly rate beyond 4 hours) and the time of day (extra charge before 9:00 AM and after 7:00 PM). Get in touch and we’ll send you a precise quote tailored to your plans. Children get a special rate."
+      },
+      {
+        "q": "What if the city is gridlocked?",
+        "a": "Major events (official ceremonies, national celebrations, Fashion Week), protests, strikes and state visits can all cause heavy traffic. Don’t forget the French are a nation of revolutionaries who love to protest! But everything works out in the end: on those days, we’ll favor walking tours."
+      },
+      {
+        "q": "If I have to cancel, will I get a refund?",
+        "a": "More than 72 hours before your tour: 100% refund.\nBetween 72 and 24 hours before: 50% refund.\nLess than 24 hours before: no refund.\n\nBy booking a tour, you agree to our terms of sale and cancellation policy."
+      },
+      {
+        "q": "How can I pay?",
+        "a": "Each tour is paid in advance, directly to us or through your hotel. For your security, we never ask for your card details: we send you a 100% secure payment link."
+      }
+    ]
+  }
+}

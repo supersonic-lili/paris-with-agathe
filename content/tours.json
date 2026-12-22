@@ -1,0 +1,51 @@
+{
+  "en": {
+    "nav": "Tours",
+    "title": "Tours",
+    "subtitle": "Itineraries to see the best of Paris",
+    "ways": [
+      {
+        "title": "By car, with a chauffeur",
+        "text": "Visiting Paris for the first time and want to see the highlights? Choose a car with a chauffeur. The main monuments are clustered in the heart of the city, so you can take in the whole panorama without getting tired — a real plus in winter or on rainy days."
+      },
+      {
+        "title": "On foot",
+        "text": "Already know the city and want to soak up the atmosphere of an iconic neighborhood? Head to Le Marais, Saint-Germain-des-Prés or Montmartre — nothing beats a walking tour to capture their charm.\n\nIt’s also the option I recommend during major Parisian events (Fashion Week, the Marathon, Bastille Day, official visits…), when traffic is heavily disrupted."
+      }
+    ],
+    "itineraries_title": "Itineraries by car",
+    "itineraries_intro": "I have designed several itineraries to help you discover the must-see sights of Paris, from 2 to 7 hours. Each tour can be tailored to your wishes, your interests and the time you have.",
+    "itineraries": [
+      {
+        "name": "The Essentials",
+        "duration": "About 2 hours",
+        "stops": "Notre-Dame, the Louvre, Place de la Concorde, the Champs-Élysées, the Grand Palais, the Arc de Triomphe, the Eiffel Tower"
+      },
+      {
+        "name": "The Getaway",
+        "duration": "3 to 4 hours",
+        "stops": "Notre-Dame, the Louvre, Place de la Concorde, Place Vendôme, the Opéra, the Champs-Élysées, the Grand Palais, the Arc de Triomphe, the Eiffel Tower, Les Invalides"
+      },
+      {
+        "name": "Paris for Me",
+        "duration": "5 to 6 hours",
+        "stops": "Le Marais, Île Saint-Louis, Notre-Dame, the Latin Quarter, Saint-Germain-des-Prés, the Louvre, the Opéra, Place de la Concorde, Place Vendôme, the Champs-Élysées, the Grand Palais, the Arc de Triomphe, the Eiffel Tower, Les Invalides"
+      },
+      {
+        "name": "Paris, a Moveable Feast",
+        "duration": "6 to 7 hours",
+        "stops": "Le Marais, Île Saint-Louis, Notre-Dame, the Latin Quarter, Saint-Germain-des-Prés, the Louvre, the Palais-Royal, the Opéra, Montmartre, the Arc de Triomphe, the Champs-Élysées, the Grand Palais, Les Invalides, the Eiffel Tower, Place Vendôme, Place de la Concorde"
+      },
+      {
+        "name": "City Lights",
+        "duration": "2 to 4 hours, between 6 PM and midnight",
+        "stops": "Discover Paris by night — another city altogether."
+      }
+    ],
+    "map_title": "The map",
+    "map": "",
+    "policy_title": "Cancellation policy",
+    "policy_text": "Free cancellation up to 72 hours before your tour. Between 72 and 24 hours before, a 50% fee applies. Less than 24 hours before, the full amount is charged.",
+    "itineraries_illustration": ""
+  }
+}
