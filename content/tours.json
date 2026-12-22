@@ -39,13 +39,12 @@
       {
         "name": "City Lights",
         "duration": "2 to 4 hours, between 6 PM and midnight",
-        "stops": "Discover Paris by night — another city altogether."
+        "stops": "Discover Paris by night, another city altogether."
       }
     ],
     "map_title": "The map",
-    "map": "",
+    "map": "/images/Carte illustrée des monuments de Paris (1) copie.png",
     "policy_title": "Cancellation policy",
-    "policy_text": "Free cancellation up to 72 hours before your tour. Between 72 and 24 hours before, a 50% fee applies. Less than 24 hours before, the full amount is charged.",
-    "itineraries_illustration": ""
+    "policy_text": "Free cancellation up to 72 hours before your tour. Between 72 and 24 hours before, a 50% fee applies. Less than 24 hours before, the full amount is charged."
   }
 }
