@@ -115,11 +115,11 @@ ${key === "home" ? reviewsBlock(lang, up) : ""}
   ${illus(IL().footer, "il-footer", up)}
   <p class="eyebrow">${esc(t.nav.contact)}</p>
   <h2 class="footer-title">${esc(t.contact.title)}</h2>
-  <a class="button" href="mailto:${esc(shared.email)}">${esc(t.contact.cta)}</a>
+  <a class="button" href="${shared.phone ? `https://wa.me/${esc(shared.phone.replace(/\D/g, ""))}` : `mailto:${esc(shared.email)}`}"${shared.phone ? ' target="_blank" rel="noopener"' : ""}>${esc(t.contact.cta)}</a>
   <ul class="footer-links">
     <li><a href="mailto:${esc(shared.email)}">${esc(shared.email)}</a></li>
-    ${shared.phone ? `<li><a href="tel:${esc(shared.phone.replace(/\s/g, ""))}">${esc(shared.phone)}</a></li>` : ""}
-    ${shared.instagram ? `<li><a class="icon-link" href="${esc(shared.instagram)}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg></a></li>` : ""}
+    ${shared.phone ? `<li><a href="https://wa.me/${esc(shared.phone.replace(/\D/g, ""))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(shared.phone)}">${esc(shared.phone)}</a></li>` : ""}
+    ${shared.instagram ? `<li><a href="${esc(shared.instagram)}" target="_blank" rel="noopener">@${esc(String(shared.instagram).replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop())}</a></li>` : ""}
   </ul>
   <p class="fineprint">© ${new Date().getFullYear()} Paris with Agathe</p>
 </footer>
